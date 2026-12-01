@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Vann Boger | Past Buyer to Future Seller Diagnostic</title>
+<style>
+:root {
+  --navy:#0F172A;
+  --gold:#C5A46D;
+  --cream:#F7F5EF;
+  --white:#FFFFFF;
+  --ink:#263244;
+  --muted:#77808D;
+  --line:#E7E3DA;
+  --soft:#F3F0E9;
+  --danger:#A64C43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--navy);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55;
+}
+.page{width:min(760px,100%);margin:auto;padding:28px 20px 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:38px}
+.brand{font-size:12px;letter-spacing:2.2px;font-weight:700}
+.tag{font-size:10px;letter-spacing:1.4px;color:#8C744B;text-transform:uppercase}
+.hero{max-width:650px;margin-bottom:30px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#9A8055;font-weight:700;margin-bottom:14px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,7vw,52px);
+  line-height:1.08;letter-spacing:-1.2px;margin:0 0 18px}
+.intro{font-size:15px;color:#596474;max-width:610px;margin:0}
+.notice{background:#F0EDE5;border-left:2px solid var(--gold);
+  padding:14px 16px;margin:25px 0 30px;font-size:12px;color:#626B76}
+.section-head{margin:34px 0 16px}
+.section-head h2{font:400 25px Georgia,serif;margin:0 0 5px}
+.section-head p{font-size:13px;color:var(--muted);margin:0}
+.form-card{background:var(--white);border:1px solid var(--line);
+  border-radius:12px;padding:22px 20px;box-shadow:0 8px 28px rgba(15,23,42,.035)}
+.field{padding:16px 0;border-bottom:1px solid #EEECE7}
+.field:last-child{border-bottom:0}
+.field label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+.field .desc{font-size:11px;color:var(--muted);margin-bottom:10px}
+input[type=number]{width:100%;height:48px;border:1px solid #DCD9D1;
+  border-radius:7px;padding:0 13px;font-size:16px;color:var(--navy);
+  background:#FFFEFC;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.13)}
+.hint{font-size:10px;color:#9299A2;margin-top:6px}
+.error{display:none;background:#FBF0EE;color:#8D3F38;border:1px solid #EAD0CC;
+  border-radius:7px;padding:12px 14px;font-size:12px;margin:16px 0}
+.primary{width:100%;border:0;border-radius:7px;background:var(--navy);
+  color:white;padding:17px 18px;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:700;cursor:pointer;margin-top:22px;
+  transition:background .2s,transform .2s}
+.primary:hover{background:#1D2A40;transform:translateY(-1px)}
+.result{display:none;margin-top:24px;scroll-margin-top:18px}
+.result-card{background:white;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;box-shadow:0 10px 32px rgba(15,23,42,.06)}
+.result-top{background:var(--navy);color:white;padding:23px 22px}
+.result-kicker{font-size:10px;letter-spacing:1.8px;color:#D5BD92;
+  text-transform:uppercase;margin-bottom:9px}
+.result-top h2{font:400 27px Georgia,serif;margin:0 0 7px}
+.result-top p{font-size:12px;color:#D3D9E2;margin:0}
+.result-body{padding:22px}
+.result-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:#9A8055;font-weight:700;margin-bottom:10px}
+.weak-name{font:400 21px Georgia,serif;margin:0 0 15px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.metric{background:var(--soft);padding:13px;border-radius:7px}
+.metric span{display:block;font-size:10px;color:#747D88;margin-bottom:4px}
+.metric strong{font:400 25px Georgia,serif}
+.meaning{border-top:1px solid var(--line);padding-top:18px;margin-top:17px}
+.meaning p{font-size:13px;color:#586272;margin:0}
+.next{background:#F8F6F1;border-radius:8px;padding:16px;margin-top:18px}
+.next p{font-size:12px;color:#596474;margin:0}
+.next strong{display:block;font-size:10px;letter-spacing:1.3px;
+  text-transform:uppercase;color:#92784D;margin-bottom:7px}
+.summary-title{font:400 19px Georgia,serif;margin:25px 0 12px}
+.stage-row{display:grid;grid-template-columns:1fr auto;gap:12px;
+  padding:11px 0;border-bottom:1px solid #EEECE7;font-size:12px}
+.stage-row:last-child{border:0}
+.stage-row span{color:#626D7A}
+.stage-row strong{font-weight:650;font-variant-numeric:tabular-nums}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.action{display:block;text-align:center;text-decoration:none;padding:14px 10px;
+  border-radius:7px;font-size:11px;letter-spacing:.5px;font-weight:700;cursor:pointer}
+.email{background:var(--navy);color:white;border:1px solid var(--navy)}
+.copy{background:white;color:var(--navy);border:1px solid #D9D5CC}
+.privacy{font-size:10px;color:#8B929B;text-align:center;margin:16px 0 0}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;
+  font-size:10px;color:#9299A2;text-align:center}
+@media(max-width:520px){
+  .page{padding:20px 15px 45px}
+  .topline{margin-bottom:29px}
+  .form-card{padding:17px 15px}
+  .result-body{padding:18px 16px}
+  .actions{grid-template-columns:1fr}
+  .stage-row{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline">
+    <div class="brand">SHARD MEDIA</div>
+    <div class="tag">Private Business Diagnostic</div>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Vann Boger · Client Relationship Review</div>
+    <h1>From Past Buyer to Future Seller</h1>
+    <p class="intro">
+      A short diagnostic to see how consistently past buyer relationships
+      develop into identifiable homeowner needs, seller conversations,
+      and signed listing agreements.
+    </p>
+  </header>
+
+  <div class="notice">
+    Use one defined group of past buyer clients and the same review window
+    for every stage. Count each client once at each stage. Use clients who
+    are eligible for a homeowner review, not every buyer who closed recently.
+  </div>
+
+  <div class="section-head">
+    <h2>Enter your numbers</h2>
+    <p>Use actual counts from your CRM or client records.</p>
+  </div>
+
+  <section class="form-card" aria-label="Diagnostic inputs">
+    <div class="field">
+      <label for="s1">1. Past Buyer Clients Eligible for a Homeowner Review</label>
+      <div class="desc">The defined group of previous buyer clients included in this review.</div>
+      <input id="s1" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 120">
+    </div>
+    <div class="field">
+      <label for="s2">2. Successfully Reached</label>
+      <div class="desc">Clients with whom you had a confirmed, two-way contact.</div>
+      <input id="s2" type="number" min="0" step="1" placeholder="e.g. 90">
+    </div>
+    <div class="field">
+      <label for="s3">3. Homeowner Needs or Moving Signals Identified</label>
+      <div class="desc">A relevant need, property change, move, or potential selling signal was identified.</div>
+      <input id="s3" type="number" min="0" step="1" placeholder="e.g. 35">
+    </div>
+    <div class="field">
+      <label for="s4">4. Seller Planning Conversations Held</label>
+      <div class="desc">A real conversation took place about selling plans, timing, or next steps.</div>
+      <input id="s4" type="number" min="0" step="1" placeholder="e.g. 18">
+    </div>
+    <div class="field">
+      <label for="s5">5. Listing Agreements Signed</label>
+      <div class="desc">Listing agreements signed by clients from this same group.</div>
+      <input id="s5" type="number" min="0" step="1" placeholder="e.g. 6">
+    </div>
+
+    <div class="hint">Enter whole numbers only. Do not include names, addresses, or other personal client information.</div>
+    <div id="error" class="error" role="alert"></div>
+    <button class="primary" id="reveal">Reveal My Relationship-to-Listing Gap</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-card">
+        <div class="result-top">
+          <div class="result-kicker">Your diagnostic result</div>
+          <h2 id="resultHeading">Your weakest transition</h2>
+          <p>Based on the counts entered above.</p>
+        </div>
+        <div class="result-body">
+          <div class="result-label">Weakest Transition</div>
+          <h3 class="weak-name" id="weakName">—</h3>
+          <div class="metrics">
+            <div class="metric">
+              <span>Conversion rate</span>
+              <strong id="weakRate">—</strong>
+            </div>
+            <div class="metric">
+              <span>Did not progress</span>
+              <strong id="weakDrop">—</strong>
+            </div>
+          </div>
+
+          <div class="meaning">
+            <div class="result-label">What This Means in Practice</div>
+            <p id="meaningText"></p>
+          </div>
+
+          <div class="next">
+            <strong>Calm Next Step</strong>
+            <p>If you'd like a second set of eyes on how this stage operates in your workflow, reply to my email with your cohort numbers or a quick note — no obligation.</p>
+          </div>
+
+          <h3 class="summary-title">All Stage Transitions</h3>
+          <div id="stageSummary"></div>
+
+          <div class="notice" style="margin:18px 0 0">
+            The weakest conversion rate and the largest numerical drop-off
+            are not necessarily the same stage. Both are initial screening
+            indicators, not a final diagnosis or proof of lost listings.
+          </div>
+
+          <div class="actions">
+            <a class="action email" id="emailResult" href="#">Email My Results</a>
+            <button class="action copy" id="copyResult" type="button">Copy Result Summary</button>
+          </div>
+          <p class="privacy">Your entries are calculated locally in this browser. No personal data is uploaded or stored by this page. The email button opens your email app; it does not send automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    SHARD MEDIA · Revenue Operations Diagnostic · Prepared for Vann Boger
+  </div>
+</main>
+
+<script>
+(() => {
+  const ids = ["s1","s2","s3","s4","s5"];
+  const labels = [
+    "Eligible Past Buyers → Successfully Reached",
+    "Reached → Homeowner Need or Moving Signal Identified",
+    "Signal Identified → Seller Planning Conversation",
+    "Seller Conversation → Listing Agreement Signed"
+  ];
+  const explanations = [
+    "Some clients in this defined group were not reached in a confirmed two-way exchange. Review who owns each relationship, the timing of the homeowner check-in, and whether more than one appropriate contact attempt is made.",
+    "Contact took place, but a relevant homeowner need or possible move was not identified. The check-in may be remaining a general touchpoint instead of uncovering a change in the client's property plans, timing, or circumstances.",
+    "A potential need was identified, but it did not consistently become a focused conversation about selling plans, timing, property value, or the next decision. Review how the signal is handed off and followed through.",
+    "Seller planning conversations took place, but fewer progressed to signed listing agreements. Review the advice and options presented, unresolved concerns, agreed next steps, and follow-up after the conversation."
+  ];
+
+  let latestSummary = "";
+
+  function showError(message) {
+    const box = document.getElementById("error");
+    box.textContent = message;
+    box.style.display = "block";
+    document.getElementById("result").style.display = "none";
+  }
+
+  function calculate() {
+    const values = ids.map(id => {
+      const el = document.getElementById(id);
+      const raw = el.value.trim();
+      if (raw === "") return null;
+      const n = Number(raw);
+      if (!Number.isFinite(n) || !Number.isInteger(n) || n < 0) return NaN;
+      return n;
+    });
+
+    if (values.some(v => v === null)) {
+      showError("Please complete all five fields so the stages can be compared.");
+      return;
+    }
+    if (values.some(v => Number.isNaN(v))) {
+      showError("Please enter whole numbers equal to or greater than zero.");
+      return;
+    }
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] > values[i - 1]) {
+        showError("A later stage cannot contain more clients than the stage before it. Please check your entries. Each stage must refer to the same client group and review period.");
+        return;
+      }
+    }
+    if (values[0] === 0) {
+      showError("The starting group is zero, so no conversion rate can be calculated. Enter a non-zero starting cohort.");
+      return;
+    }
+
+    document.getElementById("error").style.display = "none";
+
+    const transitions = [];
+    for (let i = 0; i < 4; i++) {
+      const from = values[i];
+      const to = values[i + 1];
+      transitions.push({
+        label: labels[i],
+        rate: from === 0 ? null : (to / from) * 100,
+        drop: from - to
+      });
+    }
+
+    const valid = transitions
+      .map((t, i) => ({...t, index:i}))
+      .filter(t => t.rate !== null);
+
+    const weakest = valid.reduce((a, b) => b.rate < a.rate ? b : a);
+    const largestDrop = transitions.reduce((a, b) => b.drop > a.drop ? b : a);
+
+    document.getElementById("weakName").textContent = weakest.label;
+    document.getElementById("weakRate").textContent = weakest.rate.toFixed(1) + "%";
+    document.getElementById("weakDrop").textContent = weakest.drop.toLocaleString();
+
+    document.getElementById("meaningText").textContent = explanations[weakest.index];
+
+    const rows = transitions.map((t, i) => {
+      const rateText = t.rate === null ? "N/A — zero starting count" : t.rate.toFixed(1) + "%";
+      return `<div class="stage-row"><span>${t.label}</span><strong>${rateText} · −${t.drop.toLocaleString()}</strong></div>`;
+    }).join("");
+
+    document.getElementById("stageSummary").innerHTML = rows;
+
+    const largestIndex = transitions.indexOf(largestDrop);
+    const summary = [
+      "VANN BOGER — PAST BUYER TO FUTURE SELLER DIAGNOSTIC",
+      "",
+      "1. Eligible past buyers: " + values[0],
+      "2. Successfully reached: " + values[1],
+      "3. Homeowner needs / moving signals identified: " + values[2],
+      "4. Seller planning conversations held: " + values[3],
+      "5. Listing agreements signed: " + values[4],
+      "",
+      "WEAKEST TRANSITION: " + weakest.label,
+      "Conversion rate: " + weakest.rate.toFixed(1) + "%",
+      "Drop-off count: " + weakest.drop,
+      "Largest numerical drop-off: " + largestDrop.label + " (" + largestDrop.drop + ")",
+      "",
+      "Stage conversion rates:",
+      ...transitions.map(t => t.label + ": " + (t.rate === null ? "N/A" : t.rate.toFixed(1) + "%") + " | Drop-off: " + t.drop),
+      "",
+      "Interpretation: Initial screening indicator only, not proof of lost listings or the cause of a gap.",
+      "Privacy: Calculated locally in browser. No personal client information entered."
+    ].join("\n");
+
+    latestSummary = summary;
+
+    const subject = encodeURIComponent("Past Buyer to Future Seller Diagnostic — Vann Boger");
+    const body = encodeURIComponent(
+      "Hi Shahla,\n\nHere are my diagnostic results:\n\n" + summary +
+      "\n\nI'd be open to a second look at this stage of the workflow."
+    );
+    document.getElementById("emailResult").href =
+      "mailto:shahla@shardmediaagency.com?subject=" + subject + "&body=" + body;
+
+    const result = document.getElementById("result");
+    result.style.display = "block";
+    document.getElementById("resultHeading").textContent = "Your weakest transition";
+    setTimeout(() => {
+      result.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 80);
+  }
+
+  document.getElementById("reveal").addEventListener("click", calculate);
+
+  document.getElementById("copyResult").addEventListener("click", async () => {
+    if (!latestSummary) return;
+    const button = document.getElementById("copyResult");
+    try {
+      await navigator.clipboard.writeText(latestSummary);
+      button.textContent = "Copied";
+      setTimeout(() => button.textContent = "Copy Result Summary", 1800);
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = latestSummary;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      button.textContent = "Copied";
+      setTimeout(() => button.textContent = "Copy Result Summary", 1800);
+    }
+  });
+})();
+</script>
+</body>
+</html>
